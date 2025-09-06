@@ -1,0 +1,47 @@
+<div *ngIf="!showform">
+  <div class="card-grid">
+  <div class="card" *ngFor="let post of showposts">
+    <app-user [userid]="post.userid" [date_create]="post.date"></app-user>
+    <div class="card-header">
+      <h3> {{post.title}}</h3>
+    </div>
+    <img [src]="post.imgurl" class="card-img-top" />
+    <div class="card-body">
+      {{post.body}}
+    </div>
+    <button class="btn btn-danger"(click)="deletepost(post.id)" >delete this post </button>
+    <button class="btn btn-primary" (click)="likecounter(post)"> like {{post.likes}}</button>
+    <button class="btn btn-outline-danger" (click)="dislike(post)">
+      Dislike {{ post.dislikes }}
+    </button>
+     <input type="text" placeholder="write your comment" [(ngModel)]="comment"/>
+      <button class="btn btn-success" (click)="addcomment(post)"> comment</button>
+      <div>
+        <h6>comments</h6>
+        <ul style="list-style: none;">
+          <li *ngFor="let comment of post.comments"> {{comment}}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="from-contaniner">
+  <form  *ngIf="showform" (ngSubmit)="addpost()" #postfrom="ngForm">
+     <label>Title</label>
+     <input type="text" name="title" required [(ngModel)]="newpost.title" #title="ngModel">
+     <div *ngIf="title.invalid&&title.touched" class="error">title is required  </div>
+     <label>Body</label>
+     <input type="text" name="body" required [(ngModel)]="newpost.body" #body="ngModel">
+      <div *ngIf="body.invalid&&body.touched" class="error">body is required  </div>
+           <label>Image URL</label>
+        <input type="url" name="imgaeUrl"  required [(ngModel)]="newpost.imgurl" #imgaUrl="ngModel">
+        <div *ngIf="imgaUrl.invalid&&imgaUrl.touched" class="error">img is required  </div>
+         <label>ID</label>
+         <input type="number" name="userid" required [(ngModel)]="newpost.userid" #userid="ngModel">
+         <div *ngIf="userid.invalid&&userid.touched" class="error">userid is required  </div>
+         <button type="submit" [disabled]="postfrom.invalid"> submit to add post</button>
+</form>
+</div>
+<button class="btn btn-primary" (click)="toggleform()">{{showform? 'back to home':'add new post'}}</button>

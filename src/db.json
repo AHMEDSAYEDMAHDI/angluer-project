@@ -1,0 +1,37 @@
+{
+  "posts": [
+    {
+      "id": 0,
+      "date": "2025-09-04T11:41:13.378Z",
+      "title": "nti",
+      "body": "ahmed",
+      "userid": 1,
+      "imgurl": "https://i0.wp.com/picjumbo.com/wp-content/uploads/beautiful-nature-mountain-scenery-with-flowers-free-photo.jpg?w=2210&quality=70",
+      "likes": 0,
+      "comments": [],
+      "dislikes": 0
+    },
+    {
+      "id": 0,
+      "date": "2025-09-04T11:41:43.105Z",
+      "title": "nti",
+      "body": "ahmed",
+      "userid": 2,
+      "imgurl": "https://i0.wp.com/picjumbo.com/wp-content/uploads/beautiful-nature-mountain-scenery-with-flowers-free-photo.jpg?w=2210&quality=70",
+      "likes": 0,
+      "comments": [],
+      "dislikes": 0
+    },
+    {
+      "id": 0,
+      "date": "2025-09-04T11:42:21.809Z",
+      "title": "nti",
+      "body": "ahmed",
+      "userid": 5,
+      "imgurl": "https://i0.wp.com/picjumbo.com/wp-content/uploads/beautiful-nature-mountain-scenery-with-flowers-free-photo.jpg?w=2210&quality=70",
+      "likes": 0,
+      "comments": [],
+      "dislikes": 0
+    }
+  ]
+}
